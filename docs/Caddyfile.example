@@ -1,0 +1,22 @@
+# Snippet for the host reverse-proxy stack (network `proxy`).
+# Production host: deskcheckin.mewes-im-netz.de
+#
+# CSP and other security headers are set by the app (next.config.ts);
+# only HSTS lives here.
+
+{$DESKCHECKIN_HOST:deskcheckin.mewes-im-netz.de} {
+	encode zstd gzip
+
+	handle {
+		reverse_proxy {$DESKCHECKIN_UPSTREAM:deskcheckin:3000} {
+			flush_interval -1
+			# Overwrite so the app can trust X-Real-IP for login rate limits
+			header_up X-Real-IP {remote_host}
+		}
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+}

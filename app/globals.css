@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f4f1ea;
+  --background-accent: #e4ddd0;
+  --foreground: #1f2a2e;
+  --muted: #5b676c;
+  --accent: #1f6f78;
+  --on-accent: #f7fbfb;
+  --accent-soft: #c5e0e3;
+  --panel: color-mix(in oklab, #ffffff 78%, transparent);
+  --panel-strong: color-mix(in oklab, #ffffff 92%, transparent);
+  --surface: color-mix(in oklab, var(--foreground) 5%, transparent);
+  --hairline: color-mix(in oklab, var(--foreground) 12%, transparent);
+  --danger: #9b2f1a;
+  --toggle-track: color-mix(in oklab, var(--background-accent) 70%, #ffffff);
+  --toggle-active: var(--accent);
+  --toggle-active-fg: var(--on-accent);
+}
+
+html[data-theme="dark"] {
+  --background: #172024;
+  --background-accent: #243238;
+  --foreground: #e8eef0;
+  --muted: #a8b6bb;
+  --accent: #4aa8b0;
+  --on-accent: #102226;
+  --accent-soft: #23464b;
+  --panel: color-mix(in oklab, #4aa8b0 8%, #1d2a2f);
+  --panel-strong: color-mix(in oklab, #e8eef0 8%, #213036);
+  --surface: color-mix(in oklab, var(--foreground) 8%, transparent);
+  --hairline: color-mix(in oklab, var(--foreground) 14%, transparent);
+  --danger: #e07a6a;
+  --toggle-track: color-mix(in oklab, var(--background-accent) 80%, #10181b);
+  --toggle-active: var(--accent);
+  --toggle-active-fg: var(--on-accent);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-background-accent: var(--background-accent);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-panel: var(--panel);
+  --color-panel-strong: var(--panel-strong);
+  --color-surface: var(--surface);
+  --color-hairline: var(--hairline);
+  --color-danger: var(--danger);
+  --color-toggle-track: var(--toggle-track);
+  --color-toggle-active: var(--toggle-active);
+  --color-toggle-active-fg: var(--toggle-active-fg);
+  --font-sans: var(--font-outfit);
+}
+
+body {
+  background:
+    radial-gradient(
+      120% 80% at 10% -10%,
+      color-mix(in oklab, var(--background-accent) 85%, transparent),
+      transparent 55%
+    ),
+    radial-gradient(
+      80% 55% at 100% 0%,
+      color-mix(in oklab, var(--accent) 18%, transparent),
+      transparent 50%
+    ),
+    var(--background);
+  background-attachment: fixed;
+  color: var(--foreground);
+}
