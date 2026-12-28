@@ -5,9 +5,9 @@ export type SideOption = (typeof SIDE_OPTIONS)[number];
 
 export const DEFAULT_PREFIX = "EU_DCB";
 export const DEFAULT_SIDE: SideOption = "A";
-export const DEFAULT_SLOT_A = "05";
-export const DEFAULT_SLOT_B = "01";
-export const DEFAULT_SLOT_C = "01";
+export const PLACEHOLDER_SLOT_A = "05";
+export const PLACEHOLDER_SLOT_B = "01";
+export const PLACEHOLDER_SLOT_C = "01";
 
 export const PREFIX_MAX_LENGTH = 64;
 const PREFIX_PATTERN = /^[A-Za-z0-9_-]+$/;

@@ -69,7 +69,7 @@ Group tokens live only in `config/groups.yml` (gitignored).
 ## Usage
 
 1. Unlock with a group token.
-2. Adjust area, floor, desk-area, and desk. Use **Show identifier** if you need to change `EU_DCB`.
+2. Enter floor, desk-area, and desk. The grey numbers are hints only. Use **Show identifier** if you need to change it.
 3. Scan the QR code. The encoded string is shown under the image.
 
 UI language: German or English (switch in the top-right corner).

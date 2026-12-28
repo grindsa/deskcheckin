@@ -8,10 +8,10 @@ import { useLocale } from "@/components/locale-provider";
 import {
   DEFAULT_PREFIX,
   DEFAULT_SIDE,
-  DEFAULT_SLOT_A,
-  DEFAULT_SLOT_B,
-  DEFAULT_SLOT_C,
   FIXED_D,
+  PLACEHOLDER_SLOT_A,
+  PLACEHOLDER_SLOT_B,
+  PLACEHOLDER_SLOT_C,
   PREFIX_MAX_LENGTH,
   SIDE_OPTIONS,
   buildPayload,
@@ -33,9 +33,9 @@ export function QrForm({ groupName }: { groupName: string }) {
   const [prefix, setPrefix] = useState(DEFAULT_PREFIX);
   const [showIdentifier, setShowIdentifier] = useState(false);
   const [side, setSide] = useState<SideOption>(DEFAULT_SIDE);
-  const [slotA, setSlotA] = useState(DEFAULT_SLOT_A);
-  const [slotB, setSlotB] = useState(DEFAULT_SLOT_B);
-  const [slotC, setSlotC] = useState(DEFAULT_SLOT_C);
+  const [slotA, setSlotA] = useState("");
+  const [slotB, setSlotB] = useState("");
+  const [slotC, setSlotC] = useState("");
   const [qr, setQr] = useState<{ payload: string; url: string } | null>(null);
   const [loggingOut, setLoggingOut] = useState(false);
 
@@ -145,6 +145,7 @@ export function QrForm({ groupName }: { groupName: string }) {
                   inputMode="numeric"
                   autoComplete="off"
                   maxLength={2}
+                  placeholder={PLACEHOLDER_SLOT_A}
                   value={slotA}
                   onChange={(e) => setSlotA(sanitizeTwoDigits(e.target.value))}
                   className={inputClass(slotAInvalid, "w-[3.35rem] text-center sm:w-[4.25rem]")}
@@ -162,6 +163,7 @@ export function QrForm({ groupName }: { groupName: string }) {
                   inputMode="numeric"
                   autoComplete="off"
                   maxLength={2}
+                  placeholder={PLACEHOLDER_SLOT_B}
                   value={slotB}
                   onChange={(e) => setSlotB(sanitizeTwoDigits(e.target.value))}
                   className={inputClass(slotBInvalid, "w-[3.35rem] text-center sm:w-[4.25rem]")}
@@ -182,6 +184,7 @@ export function QrForm({ groupName }: { groupName: string }) {
                   inputMode="numeric"
                   autoComplete="off"
                   maxLength={2}
+                  placeholder={PLACEHOLDER_SLOT_C}
                   value={slotC}
                   onChange={(e) => setSlotC(sanitizeTwoDigits(e.target.value))}
                   className={inputClass(slotCInvalid, "w-[3.35rem] text-center sm:w-[4.25rem]")}
@@ -242,7 +245,7 @@ export function QrForm({ groupName }: { groupName: string }) {
 
 function inputClass(invalid: boolean, extra: string) {
   return [
-    "rounded-xl border bg-panel-strong px-2 py-3 text-base outline-none ring-accent focus:ring-2 sm:px-3",
+    "rounded-xl border bg-panel-strong px-2 py-3 text-base outline-none ring-accent placeholder:text-muted/55 focus:placeholder:text-transparent focus:ring-2 sm:px-3",
     invalid ? "border-danger" : "border-hairline",
     extra,
   ].join(" ");
