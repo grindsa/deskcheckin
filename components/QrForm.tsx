@@ -12,7 +12,6 @@ import {
   DEFAULT_SLOT_B,
   DEFAULT_SLOT_C,
   FIXED_D,
-  FIXED_PREFIX,
   PREFIX_MAX_LENGTH,
   SIDE_OPTIONS,
   buildPayload,
@@ -32,6 +31,7 @@ export function QrForm({ groupName }: { groupName: string }) {
   const slotCId = useId();
 
   const [prefix, setPrefix] = useState(DEFAULT_PREFIX);
+  const [showIdentifier, setShowIdentifier] = useState(false);
   const [side, setSide] = useState<SideOption>(DEFAULT_SIDE);
   const [slotA, setSlotA] = useState(DEFAULT_SLOT_A);
   const [slotB, setSlotB] = useState(DEFAULT_SLOT_B);
@@ -73,12 +73,13 @@ export function QrForm({ groupName }: { groupName: string }) {
   }
 
   const prefixInvalid = prefix.length > 0 && !isValidPrefix(prefix);
+  const identifierVisible = showIdentifier || prefixInvalid;
   const slotAInvalid = slotA.length > 0 && !isTwoDigits(slotA);
   const slotBInvalid = slotB.length > 0 && !isTwoDigits(slotB);
   const slotCInvalid = slotC.length > 0 && !isTwoDigits(slotC);
 
   return (
-    <main className="relative mx-auto flex min-h-full w-full max-w-lg flex-1 flex-col px-6 py-12">
+    <main className="relative mx-auto flex min-h-full w-full max-w-lg flex-1 flex-col px-4 py-12 sm:px-6">
       <AppChrome />
 
       <div className="mt-10 flex flex-1 flex-col gap-8">
@@ -93,20 +94,17 @@ export function QrForm({ groupName }: { groupName: string }) {
         </header>
 
         <form
-          className="flex flex-col gap-4 rounded-2xl border border-hairline bg-panel p-5"
+          className="flex flex-col gap-4 rounded-2xl border border-hairline bg-panel p-4 sm:p-5"
           onSubmit={(e) => e.preventDefault()}
         >
           <div className="flex flex-col gap-4 font-mono text-sm">
-            <div className="flex flex-wrap items-end gap-2">
-              <span className="rounded-lg bg-surface px-2 py-3 text-muted">
-                {FIXED_PREFIX}
-              </span>
+            {identifierVisible ? (
               <Field
                 id={prefixId}
                 label={t("prefixLabel")}
                 hint={prefixInvalid ? t("prefixHint") : undefined}
                 invalid={prefixInvalid}
-                grow
+                align="start"
               >
                 <input
                   id={prefixId}
@@ -116,15 +114,17 @@ export function QrForm({ groupName }: { groupName: string }) {
                   autoCorrect="off"
                   spellCheck={false}
                   onChange={(e) => setPrefix(e.target.value)}
-                  className={inputClass(prefixInvalid, "min-w-[8.5rem] w-full")}
+                  className={inputClass(prefixInvalid, "w-full")}
                 />
               </Field>
+            ) : null}
+            <div className="flex flex-wrap items-end justify-between gap-x-1 gap-y-3 sm:flex-nowrap sm:gap-2">
               <Field id={sideId} label={t("sideLabel")}>
                 <select
                   id={sideId}
                   value={side}
                   onChange={(e) => setSide(e.target.value as SideOption)}
-                  className={inputClass(false, "w-[4.5rem]")}
+                  className={inputClass(false, "w-[3.75rem] sm:w-[4.5rem]")}
                 >
                   {SIDE_OPTIONS.map((option) => (
                     <option key={option} value={option}>
@@ -133,8 +133,7 @@ export function QrForm({ groupName }: { groupName: string }) {
                   ))}
                 </select>
               </Field>
-            </div>
-            <div className="flex flex-wrap items-end gap-2">
+              <span className="pb-3 text-muted">.</span>
               <Field
                 id={slotAId}
                 label={t("slotALabel")}
@@ -148,7 +147,7 @@ export function QrForm({ groupName }: { groupName: string }) {
                   maxLength={2}
                   value={slotA}
                   onChange={(e) => setSlotA(sanitizeTwoDigits(e.target.value))}
-                  className={inputClass(slotAInvalid, "w-[4.25rem] text-center")}
+                  className={inputClass(slotAInvalid, "w-[3.35rem] text-center sm:w-[4.25rem]")}
                 />
               </Field>
               <span className="pb-3 text-muted">.</span>
@@ -165,11 +164,11 @@ export function QrForm({ groupName }: { groupName: string }) {
                   maxLength={2}
                   value={slotB}
                   onChange={(e) => setSlotB(sanitizeTwoDigits(e.target.value))}
-                  className={inputClass(slotBInvalid, "w-[4.25rem] text-center")}
+                  className={inputClass(slotBInvalid, "w-[3.35rem] text-center sm:w-[4.25rem]")}
                 />
               </Field>
               <span className="pb-3 text-muted">.</span>
-              <span className="rounded-lg bg-surface px-2 py-3 text-muted">
+              <span className="rounded-lg bg-surface px-1.5 py-3 text-muted sm:px-2">
                 {FIXED_D}
               </span>
               <Field
@@ -185,10 +184,24 @@ export function QrForm({ groupName }: { groupName: string }) {
                   maxLength={2}
                   value={slotC}
                   onChange={(e) => setSlotC(sanitizeTwoDigits(e.target.value))}
-                  className={inputClass(slotCInvalid, "w-[4.25rem] text-center")}
+                  className={inputClass(slotCInvalid, "w-[3.35rem] text-center sm:w-[4.25rem]")}
                 />
               </Field>
             </div>
+            <button
+              type="button"
+              onClick={() => {
+                if (identifierVisible) {
+                  if (!isValidPrefix(prefix)) setPrefix(DEFAULT_PREFIX);
+                  setShowIdentifier(false);
+                  return;
+                }
+                setShowIdentifier(true);
+              }}
+              className="self-start text-xs text-muted underline-offset-4 hover:text-foreground hover:underline"
+            >
+              {identifierVisible ? t("hideIdentifier") : t("showIdentifier")}
+            </button>
           </div>
         </form>
 
@@ -229,7 +242,7 @@ export function QrForm({ groupName }: { groupName: string }) {
 
 function inputClass(invalid: boolean, extra: string) {
   return [
-    "rounded-xl border bg-panel-strong px-3 py-3 text-base outline-none ring-accent focus:ring-2",
+    "rounded-xl border bg-panel-strong px-2 py-3 text-base outline-none ring-accent focus:ring-2 sm:px-3",
     invalid ? "border-danger" : "border-hairline",
     extra,
   ].join(" ");
@@ -240,22 +253,22 @@ function Field({
   label,
   hint,
   invalid,
-  grow,
+  align = "center",
   children,
 }: {
   id: string;
   label: string;
   hint?: string;
   invalid?: boolean;
-  grow?: boolean;
+  align?: "center" | "start";
   children: ReactNode;
 }) {
   return (
     <label
       htmlFor={id}
-      className={`flex min-w-0 flex-col gap-1${grow ? " flex-1" : ""}`}
+      className={`flex shrink-0 flex-col gap-1 ${align === "start" ? "items-stretch" : "items-center"}`}
     >
-      <span className="text-[0.7rem] font-medium uppercase tracking-wide text-muted">
+      <span className="whitespace-nowrap text-[0.65rem] font-medium uppercase tracking-wide text-muted sm:text-[0.7rem]">
         {label}
       </span>
       {children}

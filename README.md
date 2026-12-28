@@ -9,25 +9,7 @@ Small web app that generates a QR code for desk check-in. Token unlock, no datab
 - Reverse proxy: **Caddy** (see `docs/Caddyfile.example`)
 - Auth: group tokens in `config/groups.yml` → signed HttpOnly session cookie
 
-## QR payload
 
-The form builds a string of the form:
-
-```text
-sp=EU_DCB_A.05.01.D01
-```
-
-| Part | Kind | Default |
-|------|------|---------|
-| `sp=` | fixed | — |
-| `EU_DCB_` | text | `EU_DCB_` |
-| `A` | dropdown `A` / `B` | `A` |
-| `05` | two digits | `05` |
-| `01` | two digits | `01` |
-| `D` | fixed | — |
-| `01` | two digits | `01` |
-
-The QR code updates as soon as every field is valid.
 
 ## Local development
 
@@ -87,7 +69,7 @@ Group tokens live only in `config/groups.yml` (gitignored).
 ## Usage
 
 1. Unlock with a group token.
-2. Adjust the identifier, side, and two-digit fields.
+2. Adjust area, floor, desk-area, and desk. Use **Show identifier** if you need to change `EU_DCB`.
 3. Scan the QR code. The encoded string is shown under the image.
 
 UI language: German or English (switch in the top-right corner).

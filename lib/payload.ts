@@ -3,7 +3,7 @@ export const FIXED_D = "D";
 export const SIDE_OPTIONS = ["A", "B"] as const;
 export type SideOption = (typeof SIDE_OPTIONS)[number];
 
-export const DEFAULT_PREFIX = "EU_DCB_";
+export const DEFAULT_PREFIX = "EU_DCB";
 export const DEFAULT_SIDE: SideOption = "A";
 export const DEFAULT_SLOT_A = "05";
 export const DEFAULT_SLOT_B = "01";
@@ -21,11 +21,17 @@ export type PayloadFields = {
   slotC: string;
 };
 
+/** Identifier as typed in the form, without a trailing underscore. */
+export function identifierCore(value: string): string {
+  return value.replace(/_+$/, "");
+}
+
 export function isValidPrefix(value: string): boolean {
+  const core = identifierCore(value);
   return (
-    value.length > 0 &&
-    value.length <= PREFIX_MAX_LENGTH &&
-    PREFIX_PATTERN.test(value)
+    core.length > 0 &&
+    core.length <= PREFIX_MAX_LENGTH &&
+    PREFIX_PATTERN.test(core)
   );
 }
 
@@ -50,7 +56,8 @@ export function isPayloadReady(fields: PayloadFields): boolean {
 /** Builds `sp=EU_DCB_A.05.01.D01` from the form fields. */
 export function buildPayload(fields: PayloadFields): string | null {
   if (!isPayloadReady(fields)) return null;
-  return `${FIXED_PREFIX}${fields.prefix}${fields.side}.${fields.slotA}.${fields.slotB}.${FIXED_D}${fields.slotC}`;
+  const identifier = identifierCore(fields.prefix);
+  return `${FIXED_PREFIX}${identifier}_${fields.side}.${fields.slotA}.${fields.slotB}.${FIXED_D}${fields.slotC}`;
 }
 
 export function sanitizeTwoDigits(value: string): string {
